@@ -1,0 +1,18 @@
+services:
+  them-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      # Host 5174 avoids clashing with the existing Laravel/Vite port 5173.
+      - "5174:5173"
+    volumes:
+      - .:/app
+      - them_node_modules:/app/node_modules
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+    command: npm run dev -- --host 0.0.0.0
+    restart: unless-stopped
+
+volumes:
+  them_node_modules:
