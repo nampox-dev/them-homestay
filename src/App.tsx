@@ -243,7 +243,7 @@ function HomePage() {
       </section>
 
       <section className="intro section-pad" id="story">
-        <div className="intro-mark" data-reveal>✳</div>
+        <div className="intro-mark" data-reveal>✳︎</div>
         <p className="eyebrow" data-reveal>WELCOME TO THỀM</p>
         <h2 data-reveal>Not just a place to stay.<br/><em>A place to feel at home.</em></h2>
         <div className="intro-bottom"><div className="intro-photo image-reveal"><img src={photos.story} alt="Nội thất ấm áp và tối giản" width={2400} height={1600} loading="lazy" decoding="async"/></div><div className="intro-text" data-reveal><p>Giữa nhịp sống chậm rãi của Đà Lạt, Thềm là một khoảng dừng nhỏ dành cho những ngày bạn muốn tạm gác lại mọi bộn bề.</p><p>Một nơi để trở về, nghỉ ngơi và tận hưởng những điều giản dị — một căn phòng ấm, một buổi sáng nhiều nắng, hay những câu chuyện kéo dài đến khuya.</p><button className="text-link" onClick={() => navTo('experience')}>KHÁM PHÁ THỀM <ArrowUpRight size={15}/></button></div></div>
