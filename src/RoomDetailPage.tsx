@@ -21,7 +21,7 @@ export default function RoomDetailPage({ room }: Props) {
     <main className="room-detail-page">
       <div className="topline"><span>ĐÀ LẠT · VIỆT NAM</span><span>A PLACE TO SLOW DOWN</span><span>EST. THỀM</span></div>
       <header className="header room-detail-header">
-        <a className="brand" href="/">thềm<span>®</span></a>
+        <a className="brand" href="/">Thềm<span>®</span></a>
         <nav className="desktop-nav"><a href="/#story">Câu chuyện</a><a href="/#rooms">Không gian</a><a href="/#location">Vị trí</a></nav>
         <a className="header-cta" href={`/?room=${room.id}#booking`}>ĐẶT PHÒNG <ArrowUpRight size={14}/></a>
       </header>
@@ -81,7 +81,7 @@ export default function RoomDetailPage({ room }: Props) {
         <div><p>Giá và tình trạng phòng có thể thay đổi theo ngày lưu trú. Gửi yêu cầu để Thềm tư vấn thông tin phù hợp với chuyến đi của bạn.</p><a className="room-cta-link" href={`/?room=${room.id}#booking`}>HỎI ĐẶT PHÒNG <ArrowUpRight size={15}/></a></div>
       </section>
 
-      <footer className="footer room-detail-footer"><div className="footer-top"><a className="footer-brand" href="/">thềm<span>®</span></a><p>A LITTLE SPACE<br/>TO SLOW DOWN.</p><div className="footer-links"><a href="https://www.facebook.com/them.dalat" target="_blank" rel="noreferrer">FACEBOOK <ArrowUpRight size={14}/></a><a href="/#rooms">CÁC PHÒNG <ArrowUpRight size={14}/></a></div></div><div className="footer-bottom"><span>ĐÀ LẠT · VIỆT NAM</span><span>© THỀM HOMESTAY</span><a href="/#top">BACK TO HOME ↑</a></div></footer>
+      <footer className="footer room-detail-footer"><div className="footer-top"><a className="footer-brand" href="/">Thềm<span>®</span></a><p>A LITTLE SPACE<br/>TO SLOW DOWN.</p><div className="footer-links"><a href="https://www.facebook.com/them.dalat" target="_blank" rel="noreferrer">FACEBOOK <ArrowUpRight size={14}/></a><a href="/#rooms">CÁC PHÒNG <ArrowUpRight size={14}/></a></div></div><div className="footer-bottom"><span>ĐÀ LẠT · VIỆT NAM</span><span>© THỀM HOMESTAY</span><a href="/#top">BACK TO HOME ↑</a></div></footer>
 
       {lightboxOpen && currentImage && <div className="room-lightbox" role="dialog" aria-modal="true" aria-label="Ảnh phòng phóng to" onClick={() => setLightboxOpen(false)}><button aria-label="Đóng ảnh"><X/></button><img src={currentImage} alt={`${room.name} tại Thềm`} /></div>}
       {videoOpen && <div className="room-video-notice" role="dialog" aria-modal="true" onClick={() => setVideoOpen(false)}><div onClick={(event) => event.stopPropagation()}><button aria-label="Đóng" onClick={() => setVideoOpen(false)}><X/></button><p className="eyebrow">ROOM FILM</p><h3>Video phòng sẽ sớm được cập nhật.</h3><p>Khi có video, thêm đường dẫn vào trường <code>video</code> trong <code>src/data/rooms.ts</code>.</p></div></div>}
