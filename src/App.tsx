@@ -6,7 +6,10 @@ import Lenis from 'lenis';
 import { rooms } from './data/rooms';
 import RoomDetailPage from './RoomDetailPage';
 
-gsap.registerPlugin(ScrollTrigger);
+// GSAP plugins are registered only in the browser. This keeps the page safe to prerender.
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 const ROOM_SLIDE_INTERVAL = 2600;
 
@@ -89,14 +92,24 @@ const faqs = [
   ['Làm thế nào để đặt phòng?', 'Bạn có thể gửi yêu cầu qua Facebook hoặc liên hệ trực tiếp với Thềm để kiểm tra ngày trống và giá phòng.'],
 ];
 
-function HomePage() {
+function HomePage({ search }: { search: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const requestedRoomId = new URLSearchParams(window.location.search).get('room');
+  const requestedRoomId = new URLSearchParams(search).get('room');
   const requestedRoom = rooms.find((room) => room.id === requestedRoomId);
-  const [form, setForm] = useState({ name: '', phone: '', checkin: '', checkout: '', guests: '2', room: requestedRoom ? `${requestedRoom.number} — ${requestedRoom.name} (${requestedRoom.type})` : 'Chưa chọn', message: '' });
+  const [form, setForm] = useState({ name: '', phone: '', checkin: '', checkout: '', guests: '2', room: 'Chưa chọn', message: '' });
   const [submitted, setSubmitted] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+
+  // Apply a room query after hydration so the prerendered HTML and the initial
+  // browser render stay identical, including links from a room detail page.
+  useEffect(() => {
+    if (!requestedRoom) return;
+    setForm((current) => ({
+      ...current,
+      room: `${requestedRoom.number} — ${requestedRoom.name} (${requestedRoom.type})`,
+    }));
+  }, [requestedRoomId]);
 
   useEffect(() => {
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true, wheelMultiplier: 0.9 });
@@ -238,7 +251,7 @@ function HomePage() {
     <main id="top">
       <section className="hero">
         <div className="hero-image"><img src={photos.hero} alt="Không gian nghỉ dưỡng ấm áp tại Thềm" width={1536} height={1024} fetchPriority="high" loading="eager" decoding="async"/><div className="hero-shade"/></div>
-        <div className="hero-copy"><p className="eyebrow light">A LITTLE HOMESTAY IN DA LAT</p><h1>A little space<br/><em>to slow down.</em></h1><p className="hero-sub">Một khoảng dừng nhỏ, dành cho những ngày bạn muốn trở về với sự bình yên.</p><button className="round-link" onClick={() => navTo('story')} aria-label="Khám phá Thềm"><ArrowDown size={18}/></button></div>
+        <div className="hero-copy"><p className="eyebrow light">A LITTLE HOMESTAY IN DA LAT</p><h1>Thềm Homestay<br/><em>tại Đà Lạt.</em></h1><p className="hero-sub">Một khoảng dừng nhỏ, dành cho những ngày bạn muốn trở về với sự bình yên.</p><button className="round-link" onClick={() => navTo('story')} aria-label="Khám phá Thềm"><ArrowDown size={18}/></button></div>
         <div className="hero-bottom"><span>THỀM HOMESTAY</span><span>11°56' N — 108°26' E</span><span>SCROLL TO EXPLORE ↓</span></div>
       </section>
 
@@ -292,11 +305,24 @@ function HomePage() {
   </div>;
 }
 
-export default function App() {
-  const match = window.location.pathname.match(/^\/rooms\/([^/]+)\/?$/);
+type AppProps = {
+  /** The URL is passed by the prerender script; the browser supplies it at runtime. */
+  url?: string;
+};
+
+export default function App({ url }: AppProps = {}) {
+  const currentUrl = url ?? (
+    typeof window !== 'undefined'
+      ? `${window.location.pathname}${window.location.search}`
+      : '/'
+  );
+  const parsedUrl = new URL(currentUrl, 'https://themhomestay.com');
+  const match = parsedUrl.pathname.match(/^\/rooms\/([^/]+)\/?$/);
+
   if (match) {
     const room = rooms.find((item) => item.id === decodeURIComponent(match[1]));
     return room ? <RoomDetailPage room={room} /> : <main className="room-not-found"><p className="eyebrow">THỀM HOMESTAY</p><h1>Room not found.</h1><a className="text-link" href="/#rooms">QUAY LẠI DANH SÁCH PHÒNG <ArrowUpRight size={14}/></a></main>;
   }
-  return <HomePage />;
+
+  return <HomePage search={parsedUrl.search} />;
 }
